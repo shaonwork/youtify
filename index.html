@@ -145,7 +145,7 @@
   var player = null, apiReady = false, pendingId = null;
   var current = null; // {id, title, author}
   var sleepTimer = null, sleepDeadline = 0, sleepTick = null;
-  var inputDebounce = null, lastAutoValue = '';
+  var inputDebounce = null;
 
   function $(id) { return document.getElementById(id); }
   function toast(msg) {
@@ -162,7 +162,8 @@
   function extractID(text) {
     if (!text) return null;
     text = String(text);
-    var m = text.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+    try { text = decodeURIComponent(text); } catch (e) {}
+    var m = text.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/|\/v\/)([A-Za-z0-9_-]{11})/);
     if (m) return m[1];
     var bare = text.trim();
     if (/^[A-Za-z0-9_-]{11}$/.test(bare)) return bare;
@@ -323,14 +324,16 @@
   $('link').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryPlayFromInput(); });
   // The reliable paste path: the 'input' event always fires with the final
   // pasted value (long-press Paste included). When the field holds a valid
-  // YouTube link, start playback automatically — once per distinct value.
+  // YouTube link, start playback automatically. The 450 ms debounce
+  // collapses each paste/typing burst into a single attempt, so no
+  // played-value guard is needed — and re-pasting the same link after
+  // clearing the field plays again, as it should.
   $('link').addEventListener('input', function () {
     var value = $('link').value;
-    if (value === lastAutoValue) return;
     if (inputDebounce) clearTimeout(inputDebounce);
     inputDebounce = setTimeout(function () {
       var id = extractID(value);
-      if (id && value !== lastAutoValue) { lastAutoValue = value; play(id); }
+      if (id) play(id);
     }, 450);
   });
   $('paste-btn').addEventListener('click', function () {
@@ -340,7 +343,7 @@
     }
     if (navigator.clipboard && navigator.clipboard.readText) {
       navigator.clipboard.readText().then(function (t) {
-        if (t && extractID(t)) { $('link').value = t; lastAutoValue = t; play(extractID(t)); }
+        if (t && extractID(t)) { $('link').value = t; play(extractID(t)); }
         else if (t) { $('link').value = t; toast('Clipboard does not contain a YouTube link'); }
         else fallback();
       }).catch(fallback);
