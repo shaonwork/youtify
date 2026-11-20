@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>YouPipe</title>
 <meta name="theme-color" content="#07080c">
-<!-- Home-screen web app: opens full-screen like a native app, no expiry, ever. -->
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -63,7 +62,9 @@
   .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
   .hint { font-size: 13px; color: #aeb7c6; line-height: 1.55; margin: 12px 2px 0; }
   .hint b { color: #fff; }
-  h2 { font-size: 16.5px; margin: 22px 2px 10px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin: 22px 2px 10px; }
+  .section-head h2 { font-size: 16.5px; margin: 0; }
+  .clear-btn { background: none; border: none; color: #6cb2ff; font-size: 13.5px; font-weight: 600; cursor: pointer; padding: 4px 2px; }
   .row {
     display: flex; gap: 11px; align-items: center; padding: 9px; border-radius: 15px;
     background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09); margin-bottom: 8px;
@@ -71,16 +72,17 @@
   .row img { width: 104px; height: 59px; object-fit: cover; border-radius: 9px; flex: none; background: #111; }
   .row .t { font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .row .a { font-size: 12px; color: #9aa3b2; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .row .heart { margin-left: auto; flex: none; background: none; border: none; font-size: 20px; cursor: pointer; padding: 6px; }
+  .row .acts { margin-left: auto; flex: none; display: flex; align-items: center; }
+  .row .icon-btn { background: none; border: none; font-size: 19px; cursor: pointer; padding: 6px 4px; line-height: 1; }
+  .row .remove { color: #8b93a3; font-size: 15px; font-weight: 700; }
   .empty { color: #7d8698; font-size: 13.5px; margin: 4px 2px; }
   #toast {
     position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px); transform: translateX(-50%) translateY(20px);
     background: rgba(20,22,30,.95); border: 1px solid rgba(255,255,255,.18); color: #fff; font-size: 14px;
-    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; max-width: 88vw; text-align: center;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; max-width: 88vw; text-align: center; z-index: 50;
   }
   #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .sleep-left { color: #6cb2ff; font-weight: 700; }
-  footer { margin-top: 26px; text-align: center; color: #5d6575; font-size: 12px; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -89,19 +91,19 @@
   <div class="logo">▶</div>
   <div>
     <h1>YouPipe</h1>
-    <p>YouTube-এর pipe — link দাও, শুনতে থাকো</p>
+    <p>Background listening for YouTube</p>
   </div>
 </header>
 
 <div class="card">
   <div class="paste-row">
-    <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
-           placeholder="YouTube link paste করো…">
+    <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+           placeholder="Paste a YouTube link">
     <button class="btn ghost" id="paste-btn">Paste</button>
-    <button class="btn" id="play-btn">চালাও</button>
+    <button class="btn" id="play-btn">Play</button>
   </div>
-  <p class="hint">YouTube অ্যাপ বা Safari থেকে যেকোনো ভিডিওর link copy করে এখানে paste করলেই চলবে।
-  Play চাপলে ভিডিও <b>fullscreen</b>-এ খুলবে — তারপর <b>home-এ swipe</b> করলেই PiP, screen lock করেও শব্দ চলবে।</p>
+  <p class="hint">Copy any video link from the YouTube app or Safari and paste it here — playback starts automatically.
+  For Picture-in-Picture, play in <b>fullscreen</b>, then <b>swipe home</b>.</p>
 </div>
 
 <div class="card" id="player-card">
@@ -110,26 +112,29 @@
   <p id="now-author"></p>
   <div class="controls">
     <button class="btn ghost small" id="fs-btn">⛶ Fullscreen</button>
-    <button class="btn ghost small" id="fav-btn">🤍 পছন্দ</button>
+    <button class="btn ghost small" id="fav-btn">🤍 Save</button>
   </div>
   <div class="controls" id="sleep-row">
-    <span style="font-size:13.5px;color:#aeb7c6">🌙 Sleep:</span>
-    <button class="btn ghost small sleep-opt on" data-min="0">বন্ধ</button>
-    <button class="btn ghost small sleep-opt" data-min="15">১৫ মি.</button>
-    <button class="btn ghost small sleep-opt" data-min="30">৩০ মি.</button>
-    <button class="btn ghost small sleep-opt" data-min="45">৪৫ মি.</button>
-    <button class="btn ghost small sleep-opt" data-min="60">৬০ মি.</button>
+    <span style="font-size:13.5px;color:#aeb7c6">🌙 Sleep timer</span>
+    <button class="btn ghost small sleep-opt on" data-min="0">Off</button>
+    <button class="btn ghost small sleep-opt" data-min="15">15m</button>
+    <button class="btn ghost small sleep-opt" data-min="30">30m</button>
+    <button class="btn ghost small sleep-opt" data-min="45">45m</button>
+    <button class="btn ghost small sleep-opt" data-min="60">60m</button>
     <span class="sleep-left" id="sleep-left"></span>
   </div>
 </div>
 
-<h2>সম্প্রতি চালানো</h2>
+<div class="section-head">
+  <h2>Recently played</h2>
+  <button class="clear-btn" id="clear-recents" style="display:none">Clear all</button>
+</div>
 <div id="recents"></div>
 
-<h2>পছন্দের তালিকা</h2>
+<div class="section-head">
+  <h2>Favorites</h2>
+</div>
 <div id="favorites"></div>
-
-<footer>YouPipe Web — কোনো install নেই, কোনো expiry নেই।<br>Home screen-এ রাখলেই অ্যাপের মতো চলবে, সারাজীবন।</footer>
 
 <div id="toast"></div>
 
@@ -140,6 +145,7 @@
   var player = null, apiReady = false, pendingId = null;
   var current = null; // {id, title, author}
   var sleepTimer = null, sleepDeadline = 0, sleepTick = null;
+  var inputDebounce = null, lastAutoValue = '';
 
   function $(id) { return document.getElementById(id); }
   function toast(msg) {
@@ -150,12 +156,16 @@
   function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
   function thumb(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
 
+  // Accepts every link shape YouTube produces: watch URLs (any subdomain,
+  // any parameter order), youtu.be short links, Shorts, live, embeds,
+  // share text with words around the link, and bare 11-character IDs.
   function extractID(text) {
     if (!text) return null;
-    text = String(text).trim();
+    text = String(text);
     var m = text.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);
     if (m) return m[1];
-    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+    var bare = text.trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(bare)) return bare;
     return null;
   }
 
@@ -166,21 +176,20 @@
   };
   function createPlayer(id) {
     $('player-card').style.display = 'block';
-    if (player) { player.loadVideoById(id); afterLoad(id); return; }
+    if (player) { player.loadVideoById(id); afterLoad(); return; }
     player = new YT.Player('player', {
       videoId: id,
       playerVars: { playsinline: 0, rel: 0, modestbranding: 1 },
-      events: { onReady: function () { afterLoad(id); } }
+      events: { onReady: function () { afterLoad(); } }
     });
   }
+  function afterLoad() { try { player.playVideo(); } catch (e) {} }
   function play(id, known) {
     fetchMeta(id, known);
     if (apiReady) createPlayer(id); else pendingId = id;
     $('player-card').style.display = 'block';
+    $('link').blur();
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  function afterLoad(id) {
-    try { player.playVideo(); } catch (e) {}
   }
 
   function fetchMeta(id, known) {
@@ -200,7 +209,7 @@
   function renderNow() {
     $('now-title').textContent = current ? current.title : '';
     $('now-author').textContent = current ? (current.author || '') : '';
-    $('fav-btn').textContent = isFav(current && current.id) ? '❤️ পছন্দে আছে' : '🤍 পছন্দ';
+    $('fav-btn').textContent = isFav(current && current.id) ? '❤️ Saved' : '🤍 Save';
     setMediaSession();
   }
   function setMediaSession() {
@@ -217,33 +226,51 @@
     } catch (e) {}
   }
 
-  // ---- Recents & favourites ----
+  // ---- Recents & favorites: add / remove ----
   function addRecent(item) {
     var list = load(LS_RECENT).filter(function (x) { return x.id !== item.id; });
     list.unshift({ id: item.id, title: item.title, author: item.author || '' });
     save(LS_RECENT, list.slice(0, 12)); renderLists();
   }
+  function removeRecent(id) {
+    save(LS_RECENT, load(LS_RECENT).filter(function (x) { return x.id !== id; }));
+    renderLists();
+  }
+  function clearRecents() { save(LS_RECENT, []); renderLists(); toast('Recently played cleared'); }
   function isFav(id) { return !!id && load(LS_FAV).some(function (x) { return x.id === id; }); }
   function toggleFav(item) {
     var list = load(LS_FAV);
     if (list.some(function (x) { return x.id === item.id; })) {
-      list = list.filter(function (x) { return x.id !== item.id; }); toast('পছন্দ থেকে সরানো হলো');
+      list = list.filter(function (x) { return x.id !== item.id; }); toast('Removed from Favorites');
     } else {
-      list.unshift({ id: item.id, title: item.title, author: item.author || '' }); toast('পছন্দে যোগ হলো ❤️');
+      list.unshift({ id: item.id, title: item.title, author: item.author || '' }); toast('Saved to Favorites');
     }
     save(LS_FAV, list); renderLists(); renderNow();
   }
-  function row(item, fav) {
+  function removeFav(id) {
+    save(LS_FAV, load(LS_FAV).filter(function (x) { return x.id !== id; }));
+    renderLists(); renderNow();
+  }
+  function row(item, kind) {
     var d = document.createElement('div'); d.className = 'row';
     var img = document.createElement('img'); img.src = thumb(item.id); img.alt = '';
     var mid = document.createElement('div'); mid.style.minWidth = '0';
     var t = document.createElement('div'); t.className = 't'; t.textContent = item.title || 'YouTube video';
     var a = document.createElement('div'); a.className = 'a'; a.textContent = item.author || '';
     mid.appendChild(t); mid.appendChild(a);
-    var h = document.createElement('button'); h.className = 'heart';
+    var acts = document.createElement('div'); acts.className = 'acts';
+    var h = document.createElement('button'); h.className = 'icon-btn';
     h.textContent = isFav(item.id) ? '❤️' : '🤍';
+    h.setAttribute('aria-label', 'Toggle favorite');
     h.addEventListener('click', function (ev) { ev.stopPropagation(); toggleFav(item); });
-    d.appendChild(img); d.appendChild(mid); d.appendChild(h);
+    var x = document.createElement('button'); x.className = 'icon-btn remove';
+    x.textContent = '✕'; x.setAttribute('aria-label', 'Remove');
+    x.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (kind === 'fav') removeFav(item.id); else removeRecent(item.id);
+    });
+    acts.appendChild(h); acts.appendChild(x);
+    d.appendChild(img); d.appendChild(mid); d.appendChild(acts);
     d.addEventListener('click', function () { play(item.id, item); });
     return d;
   }
@@ -251,11 +278,13 @@
     var r = $('recents'), f = $('favorites');
     r.innerHTML = ''; f.innerHTML = '';
     var rec = load(LS_RECENT), favs = load(LS_FAV);
-    if (!rec.length) r.innerHTML = '<p class="empty">এখনো কিছু চালানো হয়নি — উপরে link paste করে শুরু করো।</p>';
-    rec.forEach(function (x) { r.appendChild(row(x)); });
-    if (!favs.length) f.innerHTML = '<p class="empty">🤍 চাপলেই পছন্দের ভিডিও এখানে জমবে।</p>';
-    favs.forEach(function (x) { f.appendChild(row(x, true)); });
+    $('clear-recents').style.display = rec.length ? '' : 'none';
+    if (!rec.length) r.innerHTML = '<p class="empty">Nothing here yet — paste a link above to start listening.</p>';
+    rec.forEach(function (x) { r.appendChild(row(x, 'recent')); });
+    if (!favs.length) f.innerHTML = '<p class="empty">Tap 🤍 on any video to keep it here.</p>';
+    favs.forEach(function (x) { f.appendChild(row(x, 'fav')); });
   }
+  $('clear-recents').addEventListener('click', clearRecents);
 
   // ---- Sleep timer ----
   function setSleep(min) {
@@ -269,40 +298,53 @@
     sleepDeadline = Date.now() + min * 60000;
     sleepTick = setInterval(function () {
       var left = Math.max(0, Math.round((sleepDeadline - Date.now()) / 60000));
-      $('sleep-left').textContent = left > 0 ? 'আর ' + left + ' মিনিট বাকি' : '';
+      $('sleep-left').textContent = left > 0 ? left + ' min left' : '';
     }, 10000);
-    $('sleep-left').textContent = 'আর ' + min + ' মিনিট বাকি';
+    $('sleep-left').textContent = min + ' min left';
     sleepTimer = setTimeout(function () {
       if (player) player.pauseVideo();
       clearInterval(sleepTick); $('sleep-left').textContent = '';
       document.querySelectorAll('.sleep-opt').forEach(function (b) { b.classList.toggle('on', b.dataset.min === '0'); });
-      toast('Sleep timer শেষ — ভিডিও থামিয়ে দেওয়া হলো 🌙');
+      toast('Sleep timer finished — playback paused');
     }, min * 60000);
   }
   document.querySelectorAll('.sleep-opt').forEach(function (b) {
     b.addEventListener('click', function () { setSleep(parseInt(b.dataset.min, 10)); });
   });
 
-  // ---- Buttons ----
-  $('play-btn').addEventListener('click', function () {
+  // ---- Link input & paste ----
+  function tryPlayFromInput() {
     var id = extractID($('link').value);
-    if (!id) { toast('ঠিকঠাক YouTube link পাইনি — আবার paste করো'); return; }
+    if (!id) { toast('That does not look like a YouTube link — check and try again'); return false; }
     play(id);
-  });
-  $('link').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('play-btn').click(); });
-  $('link').addEventListener('paste', function () {
-    setTimeout(function () {
-      var id = extractID($('link').value);
-      if (id) play(id);
-    }, 60);
+    return true;
+  }
+  $('play-btn').addEventListener('click', tryPlayFromInput);
+  $('link').addEventListener('keydown', function (e) { if (e.key === 'Enter') tryPlayFromInput(); });
+  // The reliable paste path: the 'input' event always fires with the final
+  // pasted value (long-press Paste included). When the field holds a valid
+  // YouTube link, start playback automatically — once per distinct value.
+  $('link').addEventListener('input', function () {
+    var value = $('link').value;
+    if (value === lastAutoValue) return;
+    if (inputDebounce) clearTimeout(inputDebounce);
+    inputDebounce = setTimeout(function () {
+      var id = extractID(value);
+      if (id && value !== lastAutoValue) { lastAutoValue = value; play(id); }
+    }, 450);
   });
   $('paste-btn').addEventListener('click', function () {
+    function fallback() {
+      $('link').focus();
+      toast('Tap the field, then tap Paste in the popup');
+    }
     if (navigator.clipboard && navigator.clipboard.readText) {
       navigator.clipboard.readText().then(function (t) {
-        if (t) { $('link').value = t; var id = extractID(t); if (id) { play(id); return; } }
-        toast('Clipboard-এ YouTube link পাইনি');
-      }).catch(function () { $('link').focus(); toast('এখানে চেপে ধরে Paste করো'); });
-    } else { $('link').focus(); }
+        if (t && extractID(t)) { $('link').value = t; lastAutoValue = t; play(extractID(t)); }
+        else if (t) { $('link').value = t; toast('Clipboard does not contain a YouTube link'); }
+        else fallback();
+      }).catch(fallback);
+    } else fallback();
   });
   $('fs-btn').addEventListener('click', function () {
     var el = $('player-wrap');
@@ -310,7 +352,7 @@
       if (el.requestFullscreen) { el.requestFullscreen(); return; }
       if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); return; }
     } catch (e) {}
-    toast('Player-এর ভেতরের fullscreen আইকনটা চাপো');
+    toast('Use the fullscreen icon inside the player');
   });
   $('fav-btn').addEventListener('click', function () { if (current) toggleFav(current); });
 
