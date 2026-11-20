@@ -1,0 +1,14 @@
+{
+  "name": "YouPipe",
+  "short_name": "YouPipe",
+  "description": "YouTube-এর pipe — link দাও, শুনতে থাকো। PiP ও screen-off শোনার জন্য।",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "icons": [
+    { "src": "icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

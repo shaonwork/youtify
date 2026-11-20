@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>YouPipe</title>
+<meta name="theme-color" content="#07080c">
+<!-- Home-screen web app: opens full-screen like a native app, no expiry, ever. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="YouPipe">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #07080c; color: #f2f4f8; min-height: 100vh;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 22px);
+    background-image:
+      radial-gradient(420px 300px at 8% -4%, rgba(255,46,84,.20), transparent 65%),
+      radial-gradient(460px 320px at 96% 0%, rgba(0,122,255,.20), transparent 65%),
+      radial-gradient(420px 340px at 100% 100%, rgba(32,199,85,.13), transparent 65%),
+      radial-gradient(380px 300px at 0% 100%, rgba(255,149,0,.13), transparent 65%);
+    background-attachment: fixed;
+  }
+  header { display: flex; align-items: center; gap: 12px; margin: 2px 2px 16px; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 13px; flex: none;
+    background: linear-gradient(135deg, #0a85ff, #bf59f2 55%, #ff385c);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 19px; color: #fff; box-shadow: 0 6px 18px rgba(90,80,220,.45);
+  }
+  header h1 { font-size: 21px; margin: 0; letter-spacing: .2px; }
+  header p { margin: 1px 0 0; font-size: 12.5px; color: #9aa3b2; }
+  .card {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13);
+    border-radius: 18px; padding: 12px; backdrop-filter: blur(14px);
+    box-shadow: 0 10px 26px rgba(0,0,0,.35);
+  }
+  .paste-row { display: flex; gap: 8px; }
+  .paste-row input {
+    flex: 1; min-width: 0; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px; color: #fff; font-size: 15px; padding: 12px 12px; outline: none;
+  }
+  .paste-row input::placeholder { color: #7d8698; }
+  .btn {
+    border: none; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer;
+    padding: 12px 16px; color: #fff; background: #0a84ff;
+  }
+  .btn:active { opacity: .8; }
+  .btn.ghost { background: rgba(255,255,255,.10); color: #dfe6f2; font-weight: 600; }
+  .btn.small { padding: 8px 12px; font-size: 13.5px; border-radius: 10px; }
+  .btn.on { background: #0a84ff; color: #fff; }
+  #player-card { margin-top: 14px; padding: 10px; display: none; }
+  #player-wrap { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: #000; }
+  #player-wrap iframe, #player { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #now-title { font-size: 15.5px; font-weight: 700; margin: 12px 2px 2px; line-height: 1.35; }
+  #now-author { font-size: 13px; color: #9aa3b2; margin: 0 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .hint { font-size: 13px; color: #aeb7c6; line-height: 1.55; margin: 12px 2px 0; }
+  .hint b { color: #fff; }
+  h2 { font-size: 16.5px; margin: 22px 2px 10px; }
+  .row {
+    display: flex; gap: 11px; align-items: center; padding: 9px; border-radius: 15px;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.09); margin-bottom: 8px;
+  }
+  .row img { width: 104px; height: 59px; object-fit: cover; border-radius: 9px; flex: none; background: #111; }
+  .row .t { font-size: 14px; font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .row .a { font-size: 12px; color: #9aa3b2; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .heart { margin-left: auto; flex: none; background: none; border: none; font-size: 20px; cursor: pointer; padding: 6px; }
+  .empty { color: #7d8698; font-size: 13.5px; margin: 4px 2px; }
+  #toast {
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 26px); transform: translateX(-50%) translateY(20px);
+    background: rgba(20,22,30,.95); border: 1px solid rgba(255,255,255,.18); color: #fff; font-size: 14px;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; max-width: 88vw; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .sleep-left { color: #6cb2ff; font-weight: 700; }
+  footer { margin-top: 26px; text-align: center; color: #5d6575; font-size: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">▶</div>
+  <div>
+    <h1>YouPipe</h1>
+    <p>YouTube-এর pipe — link দাও, শুনতে থাকো</p>
+  </div>
+</header>
+
+<div class="card">
+  <div class="paste-row">
+    <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+           placeholder="YouTube link paste করো…">
+    <button class="btn ghost" id="paste-btn">Paste</button>
+    <button class="btn" id="play-btn">চালাও</button>
+  </div>
+  <p class="hint">YouTube অ্যাপ বা Safari থেকে যেকোনো ভিডিওর link copy করে এখানে paste করলেই চলবে।
+  Play চাপলে ভিডিও <b>fullscreen</b>-এ খুলবে — তারপর <b>home-এ swipe</b> করলেই PiP, screen lock করেও শব্দ চলবে।</p>
+</div>
+
+<div class="card" id="player-card">
+  <div id="player-wrap"><div id="player"></div></div>
+  <p id="now-title"></p>
+  <p id="now-author"></p>
+  <div class="controls">
+    <button class="btn ghost small" id="fs-btn">⛶ Fullscreen</button>
+    <button class="btn ghost small" id="fav-btn">🤍 পছন্দ</button>
+  </div>
+  <div class="controls" id="sleep-row">
+    <span style="font-size:13.5px;color:#aeb7c6">🌙 Sleep:</span>
+    <button class="btn ghost small sleep-opt on" data-min="0">বন্ধ</button>
+    <button class="btn ghost small sleep-opt" data-min="15">১৫ মি.</button>
+    <button class="btn ghost small sleep-opt" data-min="30">৩০ মি.</button>
+    <button class="btn ghost small sleep-opt" data-min="45">৪৫ মি.</button>
+    <button class="btn ghost small sleep-opt" data-min="60">৬০ মি.</button>
+    <span class="sleep-left" id="sleep-left"></span>
+  </div>
+</div>
+
+<h2>সম্প্রতি চালানো</h2>
+<div id="recents"></div>
+
+<h2>পছন্দের তালিকা</h2>
+<div id="favorites"></div>
+
+<footer>YouPipe Web — কোনো install নেই, কোনো expiry নেই।<br>Home screen-এ রাখলেই অ্যাপের মতো চলবে, সারাজীবন।</footer>
+
+<div id="toast"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+(function () {
+  var LS_RECENT = 'youpipe_recents_v1', LS_FAV = 'youpipe_favs_v1';
+  var player = null, apiReady = false, pendingId = null;
+  var current = null; // {id, title, author}
+  var sleepTimer = null, sleepDeadline = 0, sleepTick = null;
+
+  function $(id) { return document.getElementById(id); }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function load(key) { try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; } }
+  function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} }
+  function thumb(id) { return 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'; }
+
+  function extractID(text) {
+    if (!text) return null;
+    text = String(text).trim();
+    var m = text.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/live\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+    if (m) return m[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+    return null;
+  }
+
+  // ---- YouTube IFrame API ----
+  window.onYouTubeIframeAPIReady = function () {
+    apiReady = true;
+    if (pendingId) { createPlayer(pendingId); pendingId = null; }
+  };
+  function createPlayer(id) {
+    $('player-card').style.display = 'block';
+    if (player) { player.loadVideoById(id); afterLoad(id); return; }
+    player = new YT.Player('player', {
+      videoId: id,
+      playerVars: { playsinline: 0, rel: 0, modestbranding: 1 },
+      events: { onReady: function () { afterLoad(id); } }
+    });
+  }
+  function play(id, known) {
+    fetchMeta(id, known);
+    if (apiReady) createPlayer(id); else pendingId = id;
+    $('player-card').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function afterLoad(id) {
+    try { player.playVideo(); } catch (e) {}
+  }
+
+  function fetchMeta(id, known) {
+    current = { id: id, title: (known && known.title) || 'YouTube video', author: (known && known.author) || '' };
+    renderNow();
+    addRecent(current);
+    fetch('https://noembed.com/embed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (d && d.title && current && current.id === id) {
+          current.title = d.title; current.author = d.author_name || '';
+          renderNow(); addRecent(current); setMediaSession();
+        }
+      })
+      .catch(function () {});
+  }
+  function renderNow() {
+    $('now-title').textContent = current ? current.title : '';
+    $('now-author').textContent = current ? (current.author || '') : '';
+    $('fav-btn').textContent = isFav(current && current.id) ? '❤️ পছন্দে আছে' : '🤍 পছন্দ';
+    setMediaSession();
+  }
+  function setMediaSession() {
+    if (!('mediaSession' in navigator) || !current) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: current.title, artist: current.author || 'YouTube',
+        artwork: [{ src: thumb(current.id), sizes: '480x360', type: 'image/jpeg' }]
+      });
+      navigator.mediaSession.setActionHandler('play', function () { player && player.playVideo(); });
+      navigator.mediaSession.setActionHandler('pause', function () { player && player.pauseVideo(); });
+      navigator.mediaSession.setActionHandler('seekbackward', function () { player && player.seekTo(Math.max(0, player.getCurrentTime() - 10), true); });
+      navigator.mediaSession.setActionHandler('seekforward', function () { player && player.seekTo(player.getCurrentTime() + 10, true); });
+    } catch (e) {}
+  }
+
+  // ---- Recents & favourites ----
+  function addRecent(item) {
+    var list = load(LS_RECENT).filter(function (x) { return x.id !== item.id; });
+    list.unshift({ id: item.id, title: item.title, author: item.author || '' });
+    save(LS_RECENT, list.slice(0, 12)); renderLists();
+  }
+  function isFav(id) { return !!id && load(LS_FAV).some(function (x) { return x.id === id; }); }
+  function toggleFav(item) {
+    var list = load(LS_FAV);
+    if (list.some(function (x) { return x.id === item.id; })) {
+      list = list.filter(function (x) { return x.id !== item.id; }); toast('পছন্দ থেকে সরানো হলো');
+    } else {
+      list.unshift({ id: item.id, title: item.title, author: item.author || '' }); toast('পছন্দে যোগ হলো ❤️');
+    }
+    save(LS_FAV, list); renderLists(); renderNow();
+  }
+  function row(item, fav) {
+    var d = document.createElement('div'); d.className = 'row';
+    var img = document.createElement('img'); img.src = thumb(item.id); img.alt = '';
+    var mid = document.createElement('div'); mid.style.minWidth = '0';
+    var t = document.createElement('div'); t.className = 't'; t.textContent = item.title || 'YouTube video';
+    var a = document.createElement('div'); a.className = 'a'; a.textContent = item.author || '';
+    mid.appendChild(t); mid.appendChild(a);
+    var h = document.createElement('button'); h.className = 'heart';
+    h.textContent = isFav(item.id) ? '❤️' : '🤍';
+    h.addEventListener('click', function (ev) { ev.stopPropagation(); toggleFav(item); });
+    d.appendChild(img); d.appendChild(mid); d.appendChild(h);
+    d.addEventListener('click', function () { play(item.id, item); });
+    return d;
+  }
+  function renderLists() {
+    var r = $('recents'), f = $('favorites');
+    r.innerHTML = ''; f.innerHTML = '';
+    var rec = load(LS_RECENT), favs = load(LS_FAV);
+    if (!rec.length) r.innerHTML = '<p class="empty">এখনো কিছু চালানো হয়নি — উপরে link paste করে শুরু করো।</p>';
+    rec.forEach(function (x) { r.appendChild(row(x)); });
+    if (!favs.length) f.innerHTML = '<p class="empty">🤍 চাপলেই পছন্দের ভিডিও এখানে জমবে।</p>';
+    favs.forEach(function (x) { f.appendChild(row(x, true)); });
+  }
+
+  // ---- Sleep timer ----
+  function setSleep(min) {
+    if (sleepTimer) { clearTimeout(sleepTimer); sleepTimer = null; }
+    if (sleepTick) { clearInterval(sleepTick); sleepTick = null; }
+    $('sleep-left').textContent = '';
+    document.querySelectorAll('.sleep-opt').forEach(function (b) {
+      b.classList.toggle('on', parseInt(b.dataset.min, 10) === min);
+    });
+    if (!min) return;
+    sleepDeadline = Date.now() + min * 60000;
+    sleepTick = setInterval(function () {
+      var left = Math.max(0, Math.round((sleepDeadline - Date.now()) / 60000));
+      $('sleep-left').textContent = left > 0 ? 'আর ' + left + ' মিনিট বাকি' : '';
+    }, 10000);
+    $('sleep-left').textContent = 'আর ' + min + ' মিনিট বাকি';
+    sleepTimer = setTimeout(function () {
+      if (player) player.pauseVideo();
+      clearInterval(sleepTick); $('sleep-left').textContent = '';
+      document.querySelectorAll('.sleep-opt').forEach(function (b) { b.classList.toggle('on', b.dataset.min === '0'); });
+      toast('Sleep timer শেষ — ভিডিও থামিয়ে দেওয়া হলো 🌙');
+    }, min * 60000);
+  }
+  document.querySelectorAll('.sleep-opt').forEach(function (b) {
+    b.addEventListener('click', function () { setSleep(parseInt(b.dataset.min, 10)); });
+  });
+
+  // ---- Buttons ----
+  $('play-btn').addEventListener('click', function () {
+    var id = extractID($('link').value);
+    if (!id) { toast('ঠিকঠাক YouTube link পাইনি — আবার paste করো'); return; }
+    play(id);
+  });
+  $('link').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('play-btn').click(); });
+  $('link').addEventListener('paste', function () {
+    setTimeout(function () {
+      var id = extractID($('link').value);
+      if (id) play(id);
+    }, 60);
+  });
+  $('paste-btn').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (t) {
+        if (t) { $('link').value = t; var id = extractID(t); if (id) { play(id); return; } }
+        toast('Clipboard-এ YouTube link পাইনি');
+      }).catch(function () { $('link').focus(); toast('এখানে চেপে ধরে Paste করো'); });
+    } else { $('link').focus(); }
+  });
+  $('fs-btn').addEventListener('click', function () {
+    var el = $('player-wrap');
+    try {
+      if (el.requestFullscreen) { el.requestFullscreen(); return; }
+      if (el.webkitRequestFullscreen) { el.webkitRequestFullscreen(); return; }
+    } catch (e) {}
+    toast('Player-এর ভেতরের fullscreen আইকনটা চাপো');
+  });
+  $('fav-btn').addEventListener('click', function () { if (current) toggleFav(current); });
+
+  renderLists();
+})();
+</script>
+</body>
+</html>
