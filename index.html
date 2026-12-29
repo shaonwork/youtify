@@ -289,6 +289,23 @@
   .sheet{border-radius:30px 30px 0 0;background:#12141f}
   .transport.prevnext{gap:14px}
   .transport.prevnext .t-btn{width:72px;height:44px;border-radius:99px;background:rgba(255,255,255,.055);border:1px solid var(--line)}
+
+  /* ===== app-like scroll lock: vertical only, never sideways ===== */
+  html,body{overflow-x:clip;max-width:100%}
+  body{position:relative;overscroll-behavior-x:none;touch-action:pan-y}
+  .app,.player-inner,.dock-inner{width:100%}
+  img,iframe,video{max-width:100%}
+  .player-view{overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+  .ambient{inset:-40px 0 auto}
+  .sheet-back{overflow-x:clip}
+  .transport{max-width:100%}
+  .player-chips .chip{min-width:0}
+  @media (max-width:400px){
+    .transport{gap:2px}
+    .transport .t-btn{width:44px;height:44px}
+    .ring-wrap{width:84px;height:84px;margin:0 2px}
+    .transport .main{width:70px;height:70px}
+  }
 </style>
 </head>
 <body class="no-mini">
