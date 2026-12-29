@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>YouPipe — Background listening for YouTube</title>
+<title>Youtify — Background listening for YouTube</title>
 <meta name="description" content="Paste a YouTube link, press play, and keep listening with Picture-in-Picture. Favorites, history, sleep timer and resume — right from your home screen.">
 <meta name="theme-color" content="#07080c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="YouPipe — Background listening for YouTube">
+<meta property="og:title" content="Youtify — Background listening for YouTube">
 <meta property="og:description" content="Paste a YouTube link, press play, and keep listening with Picture-in-Picture.">
-<meta property="og:url" content="https://shaonwork.github.io/youpipe-web/">
-<meta property="og:image" content="https://shaonwork.github.io/youpipe-web/icon-1024.png">
+<meta property="og:url" content="https://shaonwork.github.io/youtify/">
+<meta property="og:image" content="https://shaonwork.github.io/youtify/icon-1024.png">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="YouPipe — Background listening for YouTube">
+<meta name="twitter:title" content="Youtify — Background listening for YouTube">
 <meta name="twitter:description" content="Paste a YouTube link, press play, and keep listening with Picture-in-Picture.">
-<meta name="twitter:image" content="https://shaonwork.github.io/youpipe-web/icon-1024.png">
+<meta name="twitter:image" content="https://shaonwork.github.io/youtify/icon-1024.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="YouPipe">
+<meta name="apple-mobile-web-app-title" content="Youtify">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -35,10 +35,8 @@
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
     background:var(--bg);color:var(--text);min-height:100dvh;
     background-image:
-      radial-gradient(460px 320px at 4% -4%,rgba(255,46,84,.22),transparent 65%),
-      radial-gradient(500px 340px at 98% 0%,rgba(0,122,255,.22),transparent 65%),
-      radial-gradient(460px 360px at 100% 104%,rgba(191,89,242,.14),transparent 65%),
-      radial-gradient(400px 300px at 0% 100%,rgba(255,149,0,.10),transparent 65%);
+      radial-gradient(560px 380px at 50% -8%,rgba(120,70,220,.16),transparent 65%),
+      radial-gradient(420px 300px at 105% 30%,rgba(255,56,92,.07),transparent 65%);
     background-attachment:fixed;
   }
   button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
@@ -103,7 +101,7 @@
   .thumb .mini-play{position:absolute;left:6px;bottom:6px;width:20px;height:20px;border-radius:50%;
     background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
 
-  .row-wrap{position:relative;border-radius:18px;margin-bottom:10px;overflow:hidden}
+  .row-wrap{position:relative;border-radius:20px;margin-bottom:10px;overflow:hidden}
   .row-remove-bg{position:absolute;inset:0;background:#e8323f;display:flex;align-items:center;justify-content:flex-end;
     padding-right:22px;color:#fff;font-weight:700;font-size:13px;gap:6px}
   .row{position:relative;display:flex;gap:12px;align-items:center;padding:10px;border-radius:18px;width:100%;text-align:left;
@@ -223,6 +221,74 @@
     padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s;max-width:88vw;text-align:center;z-index:80}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @media (max-width:380px){.row .thumb{width:96px;height:54px}.btn{padding:0 14px}}
+
+  /* ===== Youtify premium player layer ===== */
+  header.top h1{font-size:23px;font-weight:800;letter-spacing:-.02em}
+  header.top p{font-size:10.5px;letter-spacing:2.2px;font-weight:700;color:var(--faint);text-transform:uppercase;margin-top:3px}
+  .logo{background:linear-gradient(150deg,#171a2b,#0b0d17);border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+  .hero{margin:8px 2px 20px}
+  .hero h2{font-size:34px;line-height:1.12;letter-spacing:-.025em;margin:0;font-weight:800}
+  .hero h2 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:14.5px;margin:10px 0 0;line-height:1.55}
+  .paste-card{border-radius:28px;padding:10px;background:rgba(255,255,255,.045);backdrop-filter:blur(18px)}
+  .paste-card::before{border-radius:28px;background:linear-gradient(130deg,rgba(10,132,255,.55),rgba(191,89,242,.55),rgba(255,56,92,.55))}
+  .paste-card h2{display:none}
+  .paste-row{align-items:center;gap:8px}
+  .paste-row input{height:56px;background:transparent;border:none;font-size:15.5px;padding:0 6px 0 14px}
+  .paste-row input:focus{border:none}
+  #paste-btn{height:44px;border-radius:99px;padding:0 16px;background:rgba(255,255,255,.09);border:1px solid var(--line)}
+  #play-btn{width:56px;height:56px;border-radius:50%;padding:0;flex:none;
+    box-shadow:0 12px 28px rgba(200,60,160,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.22)}
+  .tip{margin:12px 8px 4px;font-size:12.5px}
+  .section-head h2{font-size:19px;letter-spacing:-.01em}
+  .continue{border-radius:24px;background:rgba(255,255,255,.05);padding:14px}
+  .big-play{width:58px;height:58px;box-shadow:0 12px 28px rgba(200,60,160,.45),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -8px 16px rgba(0,0,0,.22)}
+  .row{background:linear-gradient(180deg,#171a28,#12141f);border-radius:20px;padding:11px}
+  .row .thumb{border-radius:14px}
+  .mini{border-radius:24px;background:rgba(24,26,40,.78);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.10)}
+  .mini .thumb{width:52px;height:52px;border-radius:14px}
+  #mini-playpause{width:50px;height:50px;border-radius:50%;background:var(--grad);color:#fff;flex:none;
+    box-shadow:0 10px 24px rgba(200,60,160,.42),inset 0 1px 0 rgba(255,255,255,.45)}
+  nav.tabs{border-radius:28px;background:rgba(18,20,32,.82);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+  nav.tabs button{border-radius:21px}
+  nav.tabs button.on{background:rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.10)}
+  .player-view{background-image:none}
+  .ambient{position:absolute;inset:-40px -20px auto;height:420px;pointer-events:none;overflow:hidden;opacity:.55}
+  .ambient img{width:100%;height:100%;object-fit:cover;filter:blur(64px) saturate(1.5);transform:scale(1.25)}
+  .ambient::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,8,12,.18),var(--bg) 92%)}
+  .player-inner{position:relative}
+  .player-head .np{letter-spacing:3px;font-size:11px;color:#e8ecf6}
+  .player-head .np b{color:#8fc6ff;font-weight:800}
+  .stage{border-radius:26px;box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+  .playing-badge{background:rgba(8,10,18,.55);letter-spacing:1.6px}
+  #now-title{font-size:22px;letter-spacing:-.015em;margin-top:22px}
+  .avatar{box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+  .wave-wrap{position:relative;margin:24px 2px 0;height:52px}
+  .wave{position:absolute;inset:0;display:flex;align-items:center;gap:2.5px;pointer-events:none}
+  .wave i{flex:1;border-radius:99px;background:rgba(255,255,255,.20);min-height:5px}
+  .wave i.on{background:linear-gradient(180deg,#4db2ff,#bf59f2 60%,#ff5f8f)}
+  .wave-wrap input[type=range].scrub{position:absolute;inset:0;width:100%;height:52px;opacity:0;margin:0}
+  .transport{gap:6px;margin:16px 0 8px}
+  .transport .t-btn{width:50px;height:50px;color:#dfe6f2}
+  .transport .t-btn.on{color:#ff7d9c}
+  .ring-wrap{position:relative;width:92px;height:92px;flex:none;display:flex;align-items:center;justify-content:center;margin:0 4px}
+  .ring-wrap::before{content:"";position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from -90deg,#0a84ff,#bf59f2,#ff385c calc(var(--ring,0)*1%),rgba(255,255,255,.14) 0);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+    mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+  .transport .main{width:78px;height:78px;position:relative;
+    box-shadow:0 18px 40px rgba(200,60,160,.5),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -12px 22px rgba(0,0,0,.25)}
+  .player-chips{gap:9px;margin-top:18px}
+  .player-chips .chip{height:54px;border-radius:17px;flex-direction:column;gap:3px;font-size:11.5px;background:rgba(255,255,255,.05)}
+  .player-chips .chip.on{background:linear-gradient(130deg,rgba(10,132,255,.32),rgba(191,89,242,.32),rgba(255,56,92,.32));color:#fff}
+  h1.page{letter-spacing:-.02em}
+  .search{border-radius:99px;background:rgba(255,255,255,.05);height:54px}
+  .chip.on{background:rgba(255,255,255,.12)}
+  #fav-chips .chip.on{background:var(--grad)}
+  .sheet{border-radius:30px 30px 0 0;background:#12141f}
+  .transport.prevnext{gap:14px}
+  .transport.prevnext .t-btn{width:72px;height:44px;border-radius:99px;background:rgba(255,255,255,.055);border:1px solid var(--line)}
 </style>
 </head>
 <body class="no-mini">
@@ -231,26 +297,38 @@
   <!-- HOME -->
   <section class="view active" id="view-home">
     <header class="top">
-      <div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg></div>
-      <div><h1>YouPipe</h1><p>Background listening for YouTube</p></div>
+      <div class="logo" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs><linearGradient id="lg1" x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#0a84ff"/><stop offset=".55" stop-color="#bf59f2"/><stop offset="1" stop-color="#ff385c"/>
+        </linearGradient></defs>
+        <path d="M39.5 13.5A17 17 0 1 0 41 27" stroke="url(#lg1)" stroke-width="4.4" stroke-linecap="round"/>
+        <circle cx="40.5" cy="11.5" r="3.2" fill="#ff5f8f"/>
+        <path d="M19 15.5v17c0 1.7 1.9 2.8 3.4 1.9l13-8.5c1.4-.9 1.4-3 0-3.9l-13-8.5c-1.5-.9-3.4.2-3.4 2z" fill="url(#lg1)"/>
+      </svg></div>
+      <div><h1>Youtify</h1><p>Background listening</p></div>
       <button class="round-btn" id="about-btn" aria-label="About and install help">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
       </button>
     </header>
+
+    <div class="hero">
+      <h2>Listen to YouTube,<br><span class="grad-text">screen off.</span></h2>
+      <p>Paste a link — it keeps playing in the background.</p>
+    </div>
 
     <div class="paste-card">
       <h2>PLAY FROM A LINK</h2>
       <div class="paste-row">
-        <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste link" aria-label="YouTube link">
+        <input id="link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste YouTube link" aria-label="YouTube link">
         <button class="btn ghost" id="paste-btn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
           Paste</button>
-        <button class="btn grad" id="play-btn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>
-          Play</button>
+        <button class="btn grad" id="play-btn" aria-label="Play">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>
+        </button>
       </div>
       <p class="tip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><rect x="12" y="12" width="9" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg>
         <span>Copy any link from the YouTube app and paste it here. Tip: play in <b>fullscreen</b>, then <b>swipe home</b> for Picture-in-Picture.</span>
       </p>
     </div>
@@ -261,7 +339,7 @@
     </div>
 
     <div class="section-head">
-      <h2>Recently played</h2>
+      <h2>Jump back in</h2>
       <button class="link-btn" id="clear-recents" style="display:none">Clear all</button>
     </div>
     <div id="recents"></div>
@@ -273,7 +351,7 @@
     <h1 class="page">Favorites</h1>
     <p class="page-sub" id="fav-sub">Saved on this device</p>
     <label class="search">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       <input id="fav-search" type="search" placeholder="Search favorites…" aria-label="Search favorites">
     </label>
     <div class="chips" id="fav-chips">
@@ -283,7 +361,7 @@
     </div>
     <div id="favorites"></div>
     <p class="swipe-hint">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5m0 0 5-5m-5 5 5 5"/></svg>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8L2 12L6 16"/><path d="M2 12H22"/></svg>
       Swipe left on any video to remove it
     </p>
   </section>
@@ -299,26 +377,27 @@
 
 <!-- PLAYER -->
 <div class="player-view" id="player-view" aria-hidden="true">
+  <div class="ambient" aria-hidden="true"><img id="ambient-img" alt=""></div>
   <div class="player-inner">
     <div class="player-head">
       <button class="round-btn" id="player-close" style="margin:0" aria-label="Minimize player">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
       </button>
-      <span class="np">NOW PLAYING</span>
+      <span class="np">NOW PLAYING · <b>YOUTUBE</b></span>
       <button class="round-btn" id="share-btn" style="margin:0" aria-label="Share this video">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
       </button>
     </div>
 
     <div class="stage" id="stage">
       <div id="player"></div>
-      <span class="playing-badge" id="playing-badge"><i></i>PLAYING</span>
+      <span class="playing-badge" id="playing-badge"><i></i>BACKGROUND · HD</span>
       <div class="stage-btns">
         <button id="pip-btn" aria-label="Picture in picture help">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><rect x="12" y="12" width="9" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg>
         </button>
         <button id="fs-btn" aria-label="Fullscreen">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
         </button>
       </div>
     </div>
@@ -333,35 +412,30 @@
       <button class="save-btn" id="fav-btn"></button>
     </div>
 
-    <div class="scrub-wrap">
+    <div class="wave-wrap">
+      <div class="wave" id="wave" aria-hidden="true"></div>
       <input type="range" class="scrub" id="scrub" min="0" max="1000" value="0" aria-label="Seek">
-      <div class="times"><span id="t-cur">0:00</span><span id="t-left">-0:00</span><span id="t-dur">0:00</span></div>
     </div>
+    <div class="times"><span id="t-cur">0:00</span><span id="t-left">-0:00</span><span id="t-dur">0:00</span></div>
 
     <div class="transport">
-      <button class="t-btn" id="prev-btn" aria-label="Previous">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5.9v12.2c0 .8-.9 1.3-1.6.9L9 12.9a1.05 1.05 0 0 1 0-1.8l9.4-6.1c.7-.4 1.6.1 1.6.9z"/></svg>
-      </button>
-      <button class="t-btn" id="back-btn" aria-label="Back 10 seconds">
-        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 9a8 8 0 1 1-.6 5"/><path d="M4 4v5h5" fill="none"/><text x="12" y="15.5" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text></svg>
-      </button>
-      <button class="t-btn main" id="playpause-btn" aria-label="Play or pause"></button>
-      <button class="t-btn" id="fwd-btn" aria-label="Forward 10 seconds">
-        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M19.5 9a8 8 0 1 0 .6 5"/><path d="M20 4v5h-5" fill="none"/><text x="12" y="15.5" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text></svg>
-      </button>
-      <button class="t-btn" id="next-btn" aria-label="Next">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.9v12.2c0 .8.9 1.3 1.6.9L15 12.9a1.05 1.05 0 0 0 0-1.8L5.6 5c-.7-.4-1.6.1-1.6.9z"/></svg>
-      </button>
+      <button class="t-btn" id="shuffle-btn" aria-label="Shuffle queue"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h4l9.6-9.6A2 2 0 0 1 17.2 8H22"/><path d="M2 6h4l2.4 2.4"/><path d="M13.6 15.6 16 18h6"/></svg></button>
+      <button class="t-btn" id="back-btn" aria-label="Back 10 seconds"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><text x="12" y="15.6" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text></svg></button>
+      <span class="ring-wrap" id="ring-wrap"><button class="t-btn main" id="playpause-btn" aria-label="Play or pause"></button></span>
+      <button class="t-btn" id="fwd-btn" aria-label="Forward 10 seconds"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><text x="12" y="15.6" font-size="7" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text></svg></button>
+      <button class="t-btn" id="repeat-btn" aria-label="Repeat this video"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></button>
+    </div>
+    <div class="transport prevnext" style="margin-top:2px">
+      <button class="t-btn" id="prev-btn" aria-label="Previous"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20" fill="currentColor" stroke="none"/><line x1="5" x2="5" y1="19" y2="5"/></svg></button>
+      <button class="t-btn" id="next-btn" aria-label="Next"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" x2="19" y1="5" y2="19"/></svg></button>
     </div>
 
     <div class="player-chips">
       <button class="chip" id="speed-btn"></button>
-      <button class="chip" id="loop-btn">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 3 3-3 3"/><path d="M20 5H8a4 4 0 0 0-4 4v1"/><path d="m7 22-3-3 3-3"/><path d="M4 19h12a4 4 0 0 0 4-4v-1"/></svg>
-        Loop</button>
+      <button class="chip" id="queue-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 6H3"/><path d="M15 12H3"/><path d="M17 18H3"/><path d="m15 15 5 3-5 3z" fill="currentColor" stroke="none"/></svg>Queue</button>
       <button class="chip" id="sleep-btn"></button>
       <button class="chip" id="pip-chip">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><rect x="12" y="12" width="9" height="7" rx="1.5" fill="currentColor" stroke="none"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 9V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></svg>
         PiP</button>
     </div>
     <p class="sleep-note" id="sleep-note"></p>
@@ -380,31 +454,31 @@
     <span class="eq paused" id="mini-eq"><i></i><i></i><i></i></span>
     <button class="icon-btn" id="mini-playpause" aria-label="Play or pause"></button>
     <button class="icon-btn" id="mini-next" aria-label="Next">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5.9v12.2c0 .8.9 1.3 1.6.9L15 12.9a1.05 1.05 0 0 0 0-1.8L5.6 5c-.7-.4-1.6.1-1.6.9z"/></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
     </button>
   </div>
   <nav class="tabs" aria-label="Main">
     <button data-view="home" class="on">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
       Home</button>
     <button data-view="favorites">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.5C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
       Favorites</button>
     <button data-view="history">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H8M3.5 12l1-4.5M12 8v4.5l3 2"/></svg>
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
       History</button>
   </nav>
 </div></div>
 
 <!-- ABOUT / INSTALL SHEET -->
 <div class="sheet-back" id="sheet-back">
-  <div class="sheet" role="dialog" aria-label="About YouPipe">
-    <h3>YouPipe V3</h3>
+  <div class="sheet" role="dialog" aria-label="About Youtify">
+    <h3>Youtify</h3>
     <p>Paste a YouTube link, press play, and keep listening. Playback uses YouTube's official player, so background and Picture-in-Picture behavior follows your phone and YouTube's rules.</p>
     <p><b style="color:#fff">Add to Home Screen</b></p>
     <ol>
       <li><b>iPhone:</b> Safari share button → “Add to Home Screen”</li>
-      <li><b>Android:</b> Chrome menu (⋮) → “Add to Home screen” / “Install app”</li>
+      <li><b>Android:</b> Chrome menu → “Add to Home screen” / “Install app”</li>
     </ol>
     <p>Your favorites, history and resume positions stay on this device only.</p>
     <button class="btn grad" id="sheet-close">Done</button>
@@ -421,7 +495,7 @@
   var player = null, apiReady = false, pending = null;
   var current = null;            // {id,title,author,duration}
   var queue = [], historyStack = [];
-  var isPlaying = false, loop = false;
+  var isPlaying = false, loop = false, shuffle = false;
   var speeds = [0.75, 1, 1.25, 1.5, 2], speedIdx = 1;
   var sleepOptions = [0, 15, 30, 45, 60], sleepIdx = 0, sleepTimer = null, sleepDeadline = 0, sleepTick = null;
   var tickTimer = null, scrubbing = false, favSort = 'recent';
@@ -443,14 +517,14 @@
   }
   var ICON = {
     play: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>',
-    playBig: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>',
+    playBig: '<svg width="32" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.14v13.72c0 .8.87 1.3 1.56.88l10.5-6.86a1.04 1.04 0 0 0 0-1.76L9.56 4.26A1.04 1.04 0 0 0 8 5.14z"/></svg>',
     pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
-    pauseBig: '<svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.2"/></svg>',
-    heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.5C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>',
-    heartFill: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 17 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4 1 4.4 2.5C13 6 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7.1-9 10.8z"/></svg>',
-    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m3 0-1 13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1L6 7"/></svg>',
-    gauge: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><circle cx="12" cy="14" r="1.4" fill="currentColor" stroke="none"/></svg>',
-    moon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>'
+    pauseBig: '<svg width="32" height="30" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="5" width="4.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="4.4" height="14" rx="1.2"/></svg>',
+    heart: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    heartFill: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>',
+    gauge: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
+    moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>'
   };
 
   // Accepts every link shape YouTube produces: watch URLs (any subdomain,
@@ -466,7 +540,7 @@
     if (/^[A-Za-z0-9_-]{11}$/.test(bare)) return bare;
     return null;
   }
-  window.__youpipeExtractID = extractID; // test hook
+  window.__youtifyExtractID = extractID; window.__youpipeExtractID = extractID; // test hooks
 
   /* ---------- data ---------- */
   function recents() { return load(LS_RECENT); }
@@ -539,6 +613,12 @@
       seen[x.id] = 1; out.push(x);
     });
     queue = out.slice(0, 20);
+    if (shuffle) {
+      for (var i = queue.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = queue[i]; queue[i] = queue[j]; queue[j] = tmp;
+      }
+    }
   }
   function playNext(auto) {
     if (!queue.length) { if (!auto) toast('Queue is empty — play something from Favorites or History'); return; }
@@ -640,6 +720,8 @@
             $('scrub').value = d ? Math.round((t / d) * 1000) : 0;
             $('scrub').style.setProperty('--fill', pct + '%');
             $('mini-prog').style.width = pct + '%';
+            $('ring-wrap').style.setProperty('--ring', pct);
+            paintWave(pct);
           }
           $('t-cur').textContent = fmt(t);
           $('t-left').textContent = '-' + fmt(Math.max(0, d - t));
@@ -649,6 +731,22 @@
         } catch (e) {}
       }
     }, 1000);
+  }
+
+  /* waveform scrubber bars (decorative, deterministic heights) */
+  var waveBars = [];
+  (function buildWave() {
+    var w = $('wave'); if (!w) return;
+    for (var i = 0; i < 52; i++) {
+      var b = document.createElement('i');
+      var h = 22 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * 0.6 + Math.sin(i * 0.53) * 0.4));
+      b.style.height = Math.min(96, h) + '%';
+      w.appendChild(b); waveBars.push(b);
+    }
+  })();
+  function paintWave(pct) {
+    var on = Math.round((pct / 100) * waveBars.length);
+    waveBars.forEach(function (b, i) { b.classList.toggle('on', i < on); });
   }
 
   /* ---------- rendering ---------- */
@@ -784,15 +882,17 @@
     $('mini').classList.add('show');
     document.body.classList.remove('no-mini');
     $('mini-thumb').src = thumb(current.id);
+    $('ambient-img').src = thumb(current.id);
     $('mini-title').textContent = current.title;
     $('mini-author').textContent = current.author || '';
   }
   function renderChips() {
-    $('speed-btn').innerHTML = ICON.gauge + ['0.75×','1.0×','1.25×','1.5×','2.0×'][speedIdx];
+    $('speed-btn').innerHTML = ICON.gauge + '<span>' + ['0.75×','1.0×','1.25×','1.5×','2.0×'][speedIdx] + ' Speed</span>';
     $('speed-btn').classList.toggle('on', speedIdx !== 1);
-    $('loop-btn').classList.toggle('on', loop);
+    $('repeat-btn').classList.toggle('on', loop);
+    $('shuffle-btn').classList.toggle('on', shuffle);
     var min = sleepOptions[sleepIdx];
-    $('sleep-btn').innerHTML = ICON.moon + (min ? 'Sleep ' + min + 'm' : 'Sleep');
+    $('sleep-btn').innerHTML = ICON.moon + '<span>' + (min ? 'Sleep ' + min + 'm' : 'Sleep') + '</span>';
     $('sleep-btn').classList.toggle('on', !!min);
   }
   function renderAll() { renderLists(); renderNow(); renderPlayback(); renderChips(); }
@@ -825,6 +925,7 @@
     window.scrollTo({ top: 0 });
   }
   function openPlayer() {
+    $('player-view').scrollTop = 0;
     $('player-view').classList.add('open');
     $('player-view').setAttribute('aria-hidden', 'false');
   }
@@ -879,9 +980,16 @@
     applySpeed(); renderChips();
     toast('Speed ' + speeds[speedIdx] + '×');
   });
-  $('loop-btn').addEventListener('click', function () {
+  $('repeat-btn').addEventListener('click', function () {
     loop = !loop; renderChips();
-    toast(loop ? 'Loop on — this video will repeat' : 'Loop off');
+    toast(loop ? 'Repeat on — this video will repeat' : 'Repeat off');
+  });
+  $('shuffle-btn').addEventListener('click', function () {
+    shuffle = !shuffle; buildQueue(); renderAll();
+    toast(shuffle ? 'Shuffle on' : 'Shuffle off');
+  });
+  $('queue-btn').addEventListener('click', function () {
+    $('queue').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('sleep-btn').addEventListener('click', function () {
     setSleep((sleepIdx + 1) % sleepOptions.length);
@@ -917,6 +1025,8 @@
   $('scrub').addEventListener('input', function () {
     scrubbing = true;
     $('scrub').style.setProperty('--fill', ($('scrub').value / 10) + '%');
+    $('ring-wrap').style.setProperty('--ring', $('scrub').value / 10);
+    paintWave($('scrub').value / 10);
     if (player && current) {
       try {
         var d = player.getDuration() || current.duration || 0;
